@@ -1,0 +1,48 @@
+{% extends "layouts/main.html" %}
+{% block pageTitle %}What kind of work are you considering?{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+
+    <form action="/caring" method="post">
+
+      {{ govukRadios({
+        name: "work-type",
+        fieldset: {
+          legend: {
+            text: "What kind of work are you considering?",
+            classes: "govuk-fieldset__legend--l",
+            isPageHeading: true
+          }
+        },
+        hint: {
+          text: "Select the option that best describes your situation."
+        },
+        items: [
+          {
+            value: "employed",
+            text: "Part-time or full-time employment",
+            hint: { text: "Working for an employer who pays you a wage or salary" }
+          },
+          {
+            value: "self-employed",
+            text: "Self-employment",
+            hint: { text: "Running your own business or working for yourself" }
+          },
+          {
+            value: "both",
+            text: "Both employment and self-employment",
+            hint: { text: "For example, a part-time job alongside freelance work" }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

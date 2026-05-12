@@ -1,0 +1,37 @@
+{% extends "layouts/main.html" %}
+{% block pageTitle %}How many hours a week do you plan to work?{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+
+    <form action="/earnings" method="post">
+
+      {{ govukRadios({
+        name: "hours",
+        fieldset: {
+          legend: {
+            text: "How many hours a week do you plan to work?",
+            classes: "govuk-fieldset__legend--l",
+            isPageHeading: true
+          }
+        },
+        hint: {
+          text: "Choose the option closest to your expected hours."
+        },
+        items: [
+          { value: "under-16", text: "Under 16 hours" },
+          { value: "16-24", text: "16 to 24 hours" },
+          { value: "25-34", text: "25 to 34 hours" },
+          { value: "35-plus", text: "35 hours or more" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "layouts/main.html" %}
+{% block pageTitle %}Do you have a disability or health condition?{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+
+    <form action="/disability-answer" method="post">
+
+      {{ govukRadios({
+        name: "disability",
+        fieldset: {
+          legend: {
+            text: "Do you have a disability or health condition that affects your ability to work?",
+            classes: "govuk-fieldset__legend--l",
+            isPageHeading: true
+          }
+        },
+        hint: {
+          text: "This includes physical and mental health conditions."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Why are we asking this?",
+        text: "If DWP has assessed you as having limited capability for work, you may be exempt from the Minimum Income Floor. This could mean your UC is calculated using your actual earnings rather than an assumed amount."
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

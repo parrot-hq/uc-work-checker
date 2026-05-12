@@ -1,0 +1,52 @@
+{% extends "layouts/main.html" %}
+{% block pageTitle %}What to do next{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+
+    <h1 class="govuk-heading-l">What to do next</h1>
+
+    <p class="govuk-body">Before you start work, there are some important steps to take to protect your Universal Credit.</p>
+
+    {{ govukAccordion({
+      id: "what-next-accordion",
+      items: [
+        {
+          heading: { text: "1. Tell your work coach" },
+          content: {
+            html: "<p class='govuk-body'>You must tell your work coach before you start work or self-employment. Log into your UC online account and send a message, or call the UC helpline on 0800 328 5644.</p>"
+          }
+        },
+        {
+          heading: { text: "2. If you are becoming self-employed" },
+          content: {
+            html: "<p class='govuk-body'>Ask your work coach about the 12-month start-up period. During this time the Minimum Income Floor does not apply and your actual earnings are used to calculate your UC.</p><p class='govuk-body'>You will also need to register as self-employed with HMRC. You can do this at <a href='https://www.gov.uk/log-in-file-self-assessment-tax-return' class='govuk-link'>GOV.UK</a>.</p>"
+          }
+        },
+        {
+          heading: { text: "3. Report your earnings every month" },
+          content: {
+            html: "<p class='govuk-body'>Every month you must report your earnings through your UC online account. If you are self-employed this includes your income and your business expenses.</p><p class='govuk-body'>Missing a report could result in your UC being stopped.</p>"
+          }
+        },
+        {
+          heading: { text: "4. Get free advice" },
+          content: {
+            html: "<ul class='govuk-list govuk-list--bullet'><li><a href='https://www.citizensadvice.org.uk' class='govuk-link'>Citizens Advice</a> — free advice on benefits and work</li><li><a href='https://www.turn2us.org.uk' class='govuk-link'>Turn2us</a> — benefits calculator and support</li><li><a href='https://www.gov.uk/universal-credit' class='govuk-link'>GOV.UK Universal Credit guidance</a></li></ul>"
+          }
+        }
+      ]
+    }) }}
+
+    {{ govukButton({
+      text: "Start again",
+      href: "/start",
+      classes: "govuk-button--secondary"
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

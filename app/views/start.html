@@ -1,0 +1,37 @@
+{% extends "layouts/main.html" %}
+{% block pageTitle %}Will working affect my Universal Credit?{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Will working affect my Universal Credit?</h1>
+
+    <p class="govuk-body-l">Use this tool to find out how starting work or self-employment could affect your Universal Credit (UC) payments.</p>
+
+    <p class="govuk-body">This tool will help you understand:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>how much UC you could receive if you start work</li>
+      <li>what the Minimum Income Floor means for self-employed people</li>
+      <li>whether any exemptions apply to you</li>
+      <li>what to do next</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "This tool gives you an estimate only. For exact figures contact your work coach or Citizens Advice."
+    }) }}
+
+    <p class="govuk-body">Answering the questions takes about 3 minutes.</p>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/claiming-uc",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+    <p class="govuk-body">You'll need to know roughly how many hours you plan to work and how much you expect to earn each month.</p>
+
+  </div>
+</div>
+{% endblock %}

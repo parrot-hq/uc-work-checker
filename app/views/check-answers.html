@@ -1,0 +1,140 @@
+{% extends "layouts/main.html" %}
+{% block pageTitle %}Check your answers – Will working affect my Universal Credit?{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+
+    <h1 class="govuk-heading-l">Check your answers</h1>
+
+    {# Set caring display value before the macro call #}
+    {% if data['caring'] === 'child-under-3' %}
+      {% set caringDisplay = "Yes — child under 3" %}
+    {% elif data['caring'] === 'carer-35-hours' %}
+      {% set caringDisplay = "Yes — carer (35+ hours a week)" %}
+    {% else %}
+      {% set caringDisplay = "No caring responsibilities" %}
+    {% endif %}
+
+    {# Set disability display value #}
+    {% if data['disability'] === 'yes' %}
+      {% set disabilityDisplay = "Yes" %}
+    {% else %}
+      {% set disabilityDisplay = "No" %}
+    {% endif %}
+
+    {# Set work type display value #}
+    {% if data['work-type'] === 'employed' %}
+      {% set workTypeDisplay = "Employed" %}
+    {% elif data['work-type'] === 'self-employed' %}
+      {% set workTypeDisplay = "Self-employed" %}
+    {% elif data['work-type'] === 'both' %}
+      {% set workTypeDisplay = "Both employed and self-employed" %}
+    {% else %}
+      {% set workTypeDisplay = data['work-type'] %}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Your answers</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Currently claiming UC" },
+          value: { text: "Yes" },
+          actions: {
+            items: [{
+              href: "/claiming-uc",
+              text: "Change",
+              visuallyHiddenText: "whether you are currently claiming Universal Credit"
+            }]
+          }
+        },
+        {
+          key: { text: "Type of work" },
+          value: { text: workTypeDisplay },
+          actions: {
+            items: [{
+              href: "/work-type",
+              text: "Change",
+              visuallyHiddenText: "type of work you are considering"
+            }]
+          }
+        },
+        {
+          key: { text: "Caring responsibilities" },
+          value: { text: caringDisplay },
+          actions: {
+            items: [{
+              href: "/caring",
+              text: "Change",
+              visuallyHiddenText: "your caring responsibilities"
+            }]
+          }
+        }
+      ]
+    }) }}
+
+    {# Show disability, hours and earnings only if no caring exemption #}
+    {% if data['caring'] === 'no' %}
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Disability or health condition" },
+            value: { text: disabilityDisplay },
+            actions: {
+              items: [{
+                href: "/disability",
+                text: "Change",
+                visuallyHiddenText: "whether you have a disability or health condition"
+              }]
+            }
+          }
+        ]
+      }) }}
+
+      {# Show hours and earnings only if no disability exemption #}
+      {% if data['disability'] === 'no' %}
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Hours per week" },
+              value: { text: data['hours'] + " hours" },
+              actions: {
+                items: [{
+                  href: "/hours",
+                  text: "Change",
+                  visuallyHiddenText: "hours per week you plan to work"
+                }]
+              }
+            },
+            {
+              key: { text: "Expected monthly earnings" },
+              value: { text: "£" + data['earnings'] },
+              actions: {
+                items: [{
+                  href: "/earnings",
+                  text: "Change",
+                  visuallyHiddenText: "your expected monthly earnings"
+                }]
+              }
+            }
+          ]
+        }) }}
+
+      {% endif %}
+
+    {% endif %}
+
+    <form action="/check-answers-submit" method="post">
+      {{ govukButton({
+        text: "See my results"
+      }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}
