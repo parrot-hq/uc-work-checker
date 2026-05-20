@@ -1,230 +1,159 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}Your results – Will working affect my Universal Credit?{% endblock %}
+
+{% block pageTitle %}Your results - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/check-answers" }) }}
 
     <h1 class="govuk-heading-l">How working could affect your Universal Credit</h1>
 
-    {# =========================================================
-       PATH 1 — CARING FOR CHILD UNDER 3
-       MIF does not apply. Green success banner. Taper applies.
-    ========================================================= #}
+    {# ---- CALCULATE MIF ---- #}
+    {% set mif = (12.71 * data['hours'] | float * 52 / 12 * 0.8) | round %}
+    {% set earnings = data['earnings'] | float %}
 
-    {% if data['caring'] === 'child-under-3' %}
+    {# ---- PATH 1: CHILD CARER - EXEMPT ---- #}
+    {% if data['caring'] == 'child-under-3' or data['caring'] == 'carer-35-hours' %}
 
       {{ govukNotificationBanner({
         type: "success",
-        html: "<h2 class='govuk-heading-m'>Good news — the Minimum Income Floor does not apply to you</h2>"
+        html: "<h2 class='govuk-heading-m'>Good news - the Minimum Income Floor does not apply to you</h2>"
       }) }}
 
-      <p class="govuk-body">Because you care for a child under 3, you are <strong>exempt from the Minimum Income Floor</strong>.</p>
-
-      <p class="govuk-body">This means your Universal Credit will be based on your <strong>actual earnings</strong> — not an assumed amount.</p>
+      <p class="govuk-body">Because of your caring responsibilities, you are exempt from the Minimum Income Floor.</p>
+      <p class="govuk-body">This means your Universal Credit will be calculated using your <strong>actual earnings</strong>, not an assumed amount.</p>
 
       {{ govukInsetText({
-        html: "For every £1 you earn above your Work Allowance, your UC will reduce by 55p. This is called the <strong>taper rate</strong>. But you will always be better off working."
+        html: "For every £1 you earn above your Work Allowance, your UC will reduce by <strong>55p</strong>. This is called the <strong>taper rate</strong>. Your Work Allowance is either £404 or £673 per month depending on whether you have housing costs included in your UC."
       }) }}
 
       <h2 class="govuk-heading-m">What this means in practice</h2>
+      <p class="govuk-body">If you earn more than your Work Allowance, your UC will reduce gradually - not stop suddenly. You will usually be better off in work.</p>
 
-      <p class="govuk-body">If you earn more one month and less the next, your UC will go up and down to reflect your actual income. You will not be penalised for earning less than an assumed level.</p>
-
-      {{ govukWarningText({
-        text: "You must report any changes in your circumstances, including starting work, through your UC online account.",
-        iconFallbackText: "Warning"
-      }) }}
-
-    {# =========================================================
-       PATH 1b — CARER OF DISABLED PERSON (35+ hours)
-       MIF does not apply. Same green banner, slightly different explanation.
-    ========================================================= #}
-
-    {% elif data['caring'] === 'carer-35-hours' %}
+    {# ---- PATH 2: DISABILITY - MAY BE EXEMPT ---- #}
+    {% elif data['disability'] == 'yes' %}
 
       {{ govukNotificationBanner({
         type: "success",
-        html: "<h2 class='govuk-heading-m'>Good news — the Minimum Income Floor does not apply to you</h2>"
+        html: "<h2 class='govuk-heading-m'>You may be exempt from the Minimum Income Floor</h2>"
       }) }}
 
-      <p class="govuk-body">Because you provide 35 or more hours of care per week for someone with a disability, you are <strong>exempt from the Minimum Income Floor</strong>.</p>
-
-      <p class="govuk-body">Your Universal Credit will be based on your actual earnings.</p>
+      <p class="govuk-body">If you have been assessed as having Limited Capability for Work (LCW) or Limited Capability for Work and Work-Related Activity (LCWRA), the Minimum Income Floor does not apply to you.</p>
+      <p class="govuk-body">Speak to your work coach to confirm your work capability status before making any changes to your work arrangements.</p>
 
       {{ govukInsetText({
-        html: "For every £1 you earn above your Work Allowance, your UC will reduce by 55p. This is called the <strong>taper rate</strong>. You will always be better off working."
+        html: "For every £1 you earn above your Work Allowance, your UC will reduce by <strong>55p</strong>. This is the taper rate and applies regardless of your disability status."
       }) }}
 
       {{ govukWarningText({
-        text: "You must report any changes to your caring responsibilities or earnings through your UC online account.",
+        text: "If you have not yet been assessed for Limited Capability for Work, you may be subject to the Minimum Income Floor. Contact your work coach before starting work.",
         iconFallbackText: "Warning"
       }) }}
 
-    {# =========================================================
-       PATH 2 — DISABILITY
-       MIF may not apply. Amber/neutral banner with explanation.
-    ========================================================= #}
+    {# ---- PATH 3: SELF-EMPLOYED - MIF APPLIES ---- #}
+    {% elif data['work-type'] == 'self-employed' or data['work-type'] == 'both' %}
 
-    {% elif data['disability'] === 'yes' %}
-
-      {{ govukNotificationBanner({
-        html: "<h2 class='govuk-heading-m'>The Minimum Income Floor may not apply to you</h2>"
-      }) }}
-
-      <p class="govuk-body">If you have a disability or health condition that limits your ability to work, DWP may place you in the Limited Capability for Work (LCW) or Limited Capability for Work-Related Activity (LCWRA) group.</p>
-
-      <p class="govuk-body">If this applies to you, the Minimum Income Floor does <strong>not</strong> apply and your UC is based on your actual earnings.</p>
-
-      {{ govukInsetText({
-        text: "You will need a Work Capability Assessment to confirm which group you are in. Ask your work coach or contact the UC helpline on 0800 328 5644."
-      }) }}
-
-      <h2 class="govuk-heading-m">What the taper rate means for you</h2>
-
-      <p class="govuk-body">Whether or not the MIF applies, the taper rate still works in your favour. For every £1 you earn above your Work Allowance, your UC reduces by 55p — so you keep 45p of every extra pound you earn.</p>
-
-      {{ govukWarningText({
-        text: "Do not assume you are exempt. Check your UC claim status with your work coach before starting work.",
-        iconFallbackText: "Warning"
-      }) }}
-
-    {# =========================================================
-       PATH 3 — EMPLOYED (no caring, no disability)
-       No MIF (MIF is self-employment only). Explain taper rate.
-    ========================================================= #}
-
-    {% elif data['work-type'] === 'employed' %}
-
-      {{ govukNotificationBanner({
-        type: "success",
-        html: "<h2 class='govuk-heading-m'>The Minimum Income Floor does not apply to employed workers</h2>"
-      }) }}
-
-      <p class="govuk-body">The Minimum Income Floor only applies if you are self-employed. As an employed worker, your UC will be based on your <strong>actual earnings</strong> every month.</p>
-
-      <h2 class="govuk-heading-m">How the taper rate works</h2>
-
-      <p class="govuk-body">For every £1 you earn above your Work Allowance, your Universal Credit reduces by <strong>55p</strong>. This means you keep <strong>45p</strong> of every extra pound you earn.</p>
-
-      {{ govukTable({
-        caption: "Taper rate example",
-        captionClasses: "govuk-table__caption--s",
-        head: [
-          { text: "Monthly earnings above Work Allowance" },
-          { text: "UC reduces by" },
-          { text: "You keep" }
-        ],
-        rows: [
-          [{ text: "£100" }, { text: "£55" }, { text: "£45" }],
-          [{ text: "£300" }, { text: "£165" }, { text: "£135" }],
-          [{ text: "£500" }, { text: "£275" }, { text: "£225" }]
-        ]
-      }) }}
-
-      <p class="govuk-body">You will always be financially better off working than not working.</p>
-
-      {{ govukInsetText({
-        html: "Your Work Allowance is the amount you can earn before the taper starts. It is <strong>£404 a month</strong> if you do not get help with housing costs, or <strong>£160 a month</strong> if you do."
-      }) }}
-
-      {{ govukWarningText({
-        text: "You must report when you start work through your UC online account. Your employer will also report your earnings to HMRC each month through Real Time Information — this feeds directly into your UC calculation.",
-        iconFallbackText: "Warning"
-      }) }}
-
-    {# =========================================================
-       PATH 4 — SELF-EMPLOYED, earnings below MIF
-       Red/warning scenario. MIF applies and will reduce UC.
-    ========================================================= #}
-
-    {% elif data['work-type'] === 'self-employed' %}
-
-      {% set earnings = data['earnings'] | int %}
-      {% set hours = data['hours'] | int %}
-      {% set mif = (12.71 * hours * 52 / 12 * 0.8) | round %}
-
-      {% if earnings < mif %}
-
-        {{ govukNotificationBanner({
-          type: "important",
-          html: "<h2 class='govuk-heading-m'>Warning — the Minimum Income Floor is likely to apply to you</h2>"
-        }) }}
-
-        <p class="govuk-body">Based on the hours you plan to work, DWP will assume you earn at least <strong>£{{ mif }} a month</strong>. This is called the Minimum Income Floor.</p>
-
-        <p class="govuk-body">You expect to earn <strong>£{{ earnings }} a month</strong>. Because this is below the Minimum Income Floor, your UC will be calculated as if you earned <strong>£{{ mif }}</strong> — even though you did not.</p>
-
-        {{ govukWarningText({
-          text: "This means your UC could be lower than you expect. In some cases it could reduce to zero.",
-          iconFallbackText: "Warning"
-        }) }}
-
-        <h2 class="govuk-heading-m">What you can do</h2>
-
-        <p class="govuk-body">Ask your work coach about the <strong>12-month start-up period</strong>. If you are new to self-employment, the Minimum Income Floor does not apply during this period. Your UC will be based on your actual earnings instead.</p>
-
-        {{ govukInsetText({
-          text: "The start-up period is a one-off. It applies to your first 12 months in self-employment. After that, the Minimum Income Floor kicks in."
-        }) }}
-
-      {% else %}
+      {% if earnings >= mif %}
 
         {{ govukNotificationBanner({
           type: "success",
           html: "<h2 class='govuk-heading-m'>Your expected earnings are above the Minimum Income Floor</h2>"
         }) }}
 
-        <p class="govuk-body">Based on the hours you plan to work, the Minimum Income Floor is estimated at <strong>£{{ mif }} a month</strong>.</p>
+        <p class="govuk-body">Your UC will be calculated using your actual earnings of <strong>£{{ earnings | int }}</strong> per month.</p>
 
-        <p class="govuk-body">You expect to earn <strong>£{{ earnings }} a month</strong>, which is above this level. Your UC will be based on your actual earnings.</p>
+      {% else %}
 
-        <p class="govuk-body">For every £1 you earn above your Work Allowance, your UC will reduce by 55p.</p>
+        {{ govukNotificationBanner({
+          type: "important",
+          html: "<h2 class='govuk-heading-m'>Your expected earnings are below the Minimum Income Floor</h2>"
+        }) }}
+
+        <p class="govuk-body">Because you are self-employed, DWP assumes you are earning at least <strong>£{{ mif }}</strong> per month (the Minimum Income Floor), even if you actually earn less.</p>
+        <p class="govuk-body">You entered expected earnings of <strong>£{{ earnings | int }}</strong> per month - which is <strong>£{{ (mif - earnings) | int }}</strong> below the floor.</p>
+        <p class="govuk-body">This means your UC will be calculated as if you earn £{{ mif }}, not £{{ earnings | int }}. You could receive less UC than expected.</p>
 
       {% endif %}
 
-    {# =========================================================
-       PATH 5 — BOTH (employed and self-employed)
-       Combined explanation.
-    ========================================================= #}
+      <h2 class="govuk-heading-m">How the Minimum Income Floor is calculated</h2>
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header">What</th>
+            <th class="govuk-table__header govuk-table__header--numeric">Amount</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">National Living Wage (£12.71/hr)</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">£12.71</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Your expected hours per week</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ data['hours'] }}</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Estimated Minimum Income Floor (after tax)</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric"><strong>£{{ mif }}</strong> per month</td>
+          </tr>
+        </tbody>
+      </table>
 
-    {% elif data['work-type'] === 'both' %}
-
-      {{ govukNotificationBanner({
-        html: "<h2 class='govuk-heading-m'>You have a mix of employed and self-employed income</h2>"
+      {{ govukDetails({
+        summaryText: "What is the start-up period?",
+        text: "If you are new to self-employment, you may have a 12-month start-up period where the Minimum Income Floor does not apply. During this time, your UC is based on your actual earnings. Ask your work coach if you qualify."
       }) }}
 
-      <p class="govuk-body">If you have both employed and self-employed income, DWP applies the Minimum Income Floor to your <strong>self-employed</strong> income only.</p>
-
-      <p class="govuk-body">Your employed income is reported automatically through HMRC Real Time Information. Your self-employed income must be reported monthly through your UC online account.</p>
-
-      {{ govukInsetText({
-        text: "If your combined earnings are below the Minimum Income Floor for your self-employed hours, DWP will top up the assumed self-employment income to reach the floor level."
-      }) }}
-
-      {{ govukWarningText({
-        text: "This is a complex situation. Speak to your work coach before making any changes to your work arrangements.",
-        iconFallbackText: "Warning"
-      }) }}
-
-    {# =========================================================
-       FALLBACK — session data not captured properly
-    ========================================================= #}
-
+    {# ---- PATH 4: EMPLOYED - TAPER RATE ---- #}
     {% else %}
 
-      <p class="govuk-body">We could not calculate your result. Please <a href="/start" class="govuk-link">start again</a> and answer all the questions.</p>
+      {{ govukNotificationBanner({
+        type: "success",
+        html: "<h2 class='govuk-heading-m'>The Minimum Income Floor does not apply to employed work</h2>"
+      }) }}
+
+      <p class="govuk-body">Because you are in employed work, your UC will be calculated using your <strong>actual earnings</strong> of <strong>£{{ earnings | int }}</strong> per month.</p>
+
+      <h2 class="govuk-heading-m">How the taper rate works</h2>
+      <p class="govuk-body">For every £1 you earn above your Work Allowance, your UC reduces by 55p. This means you keep 45p in every £1 earned above the allowance.</p>
+
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header">Your monthly earnings</th>
+            <th class="govuk-table__header govuk-table__header--numeric">Estimated UC reduction</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">Up to your Work Allowance (£404 or £673)</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">No reduction</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">£{{ earnings | int }} (your expected earnings)</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">55p for every £1 above your allowance</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">You keep</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">45p for every £1 above your allowance</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {{ govukInsetText({
+        html: "Your Work Allowance is <strong>£404/month</strong> if housing costs are included in your UC, or <strong>£673/month</strong> if they are not. Check your UC statement to confirm which applies to you."
+      }) }}
 
     {% endif %}
 
-    <div class="govuk-!-margin-top-8">
-      {{ govukButton({
-        text: "What to do next",
-        href: "/what-next"
-      }) }}
-    </div>
+    {{ govukButton({
+      text: "Find out what to do next",
+      href: "/what-next"
+    }) }}
+
+    <p class="govuk-body"><a href="/start" class="govuk-link">Check again with different answers</a></p>
 
   </div>
 </div>

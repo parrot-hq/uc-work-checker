@@ -1,37 +1,39 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}How many hours a week do you plan to work?{% endblock %}
+
+{% block pageTitle %}{% if data['errors']['hours'] %}Error: {% endif %}Hours per week - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/disability" }) }}
 
-    <form action="/earnings" method="post">
-
-      {{ govukRadios({
-        name: "hours",
-        fieldset: {
-          legend: {
-            text: "How many hours a week do you plan to work?",
-            classes: "govuk-fieldset__legend--l",
-            isPageHeading: true
-          }
-        },
-        hint: {
-          text: "Choose the option closest to your expected hours."
-        },
-        items: [
-          { value: "under-16", text: "Under 16 hours" },
-          { value: "16-24", text: "16 to 24 hours" },
-          { value: "25-34", text: "25 to 34 hours" },
-          { value: "35-plus", text: "35 hours or more" }
-        ]
+    {% if data['errors']['hours'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: data['errors']['hours'], href: "#hours" }]
       }) }}
+    {% endif %}
 
+    <form action="/hours-answer" method="post">
+      {{ govukInput({
+        label: {
+          text: "How many hours per week do you plan to work?",
+          classes: "govuk-label--l",
+          isPageHeading: true
+        },
+        hint: { text: "Enter a whole number. For example, 16 or 25. If your hours vary, use a typical week." },
+        id: "hours",
+        name: "hours",
+        classes: "govuk-input--width-5",
+        inputmode: "numeric",
+        suffix: { text: "hours" },
+        value: data['hours'],
+        errorMessage: data['errors']['hours'] and { text: data['errors']['hours'] }
+      }) }}
       {{ govukButton({ text: "Continue" }) }}
-
     </form>
+
   </div>
 </div>
 {% endblock %}

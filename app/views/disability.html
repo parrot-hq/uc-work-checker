@@ -1,30 +1,42 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}Do you have a disability or health condition?{% endblock %}
+
+{% block pageTitle %}{% if data['errors']['disability'] %}Error: {% endif %}Disability or health condition - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/caring" }) }}
+
+    {% if data['errors']['disability'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: data['errors']['disability'], href: "#disability" }]
+      }) }}
+    {% endif %}
+
+    {{ govukDetails({
+      summaryText: "Why we ask this",
+      text: "If you have a disability or health condition that limits your ability to work, you may be placed in the Limited Capability for Work group. This can affect whether the Minimum Income Floor applies to you and what work-related requirements you have."
+    }) }}
 
     <form action="/disability-answer" method="post">
-
       {{ govukRadios({
         name: "disability",
+        idPrefix: "disability",
         fieldset: {
           legend: {
             text: "Do you have a disability or health condition that affects your ability to work?",
-            classes: "govuk-fieldset__legend--l",
-            isPageHeading: true
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
           }
         },
-        hint: {
-          text: "This includes physical and mental health conditions."
-        },
+        errorMessage: data['errors']['disability'] and { text: data['errors']['disability'] },
         items: [
           {
             value: "yes",
-            text: "Yes"
+            text: "Yes",
+            hint: { text: "Including physical, mental health or cognitive conditions" }
           },
           {
             value: "no",
@@ -32,15 +44,9 @@
           }
         ]
       }) }}
-
-      {{ govukDetails({
-        summaryText: "Why are we asking this?",
-        text: "If DWP has assessed you as having limited capability for work, you may be exempt from the Minimum Income Floor. This could mean your UC is calculated using your actual earnings rather than an assumed amount."
-      }) }}
-
       {{ govukButton({ text: "Continue" }) }}
-
     </form>
+
   </div>
 </div>
 {% endblock %}

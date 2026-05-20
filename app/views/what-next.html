@@ -1,51 +1,40 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}What to do next{% endblock %}
+
+{% block pageTitle %}What to do next - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/results" }) }}
 
     <h1 class="govuk-heading-l">What to do next</h1>
 
-    <p class="govuk-body">Before you start work, there are some important steps to take to protect your Universal Credit.</p>
+    <p class="govuk-body">Before you start work or change your working hours, there are important steps to take to protect your Universal Credit payments.</p>
 
-    {{ govukAccordion({
-      id: "what-next-accordion",
-      items: [
-        {
-          heading: { text: "1. Tell your work coach" },
-          content: {
-            html: "<p class='govuk-body'>You must tell your work coach before you start work or self-employment. Log into your UC online account and send a message, or call the UC helpline on 0800 328 5644.</p>"
-          }
-        },
-        {
-          heading: { text: "2. If you are becoming self-employed" },
-          content: {
-            html: "<p class='govuk-body'>Ask your work coach about the 12-month start-up period. During this time the Minimum Income Floor does not apply and your actual earnings are used to calculate your UC.</p><p class='govuk-body'>You will also need to register as self-employed with HMRC. You can do this at <a href='https://www.gov.uk/log-in-file-self-assessment-tax-return' class='govuk-link'>GOV.UK</a>.</p>"
-          }
-        },
-        {
-          heading: { text: "3. Report your earnings every month" },
-          content: {
-            html: "<p class='govuk-body'>Every month you must report your earnings through your UC online account. If you are self-employed this includes your income and your business expenses.</p><p class='govuk-body'>Missing a report could result in your UC being stopped.</p>"
-          }
-        },
-        {
-          heading: { text: "4. Get free advice" },
-          content: {
-            html: "<ul class='govuk-list govuk-list--bullet'><li><a href='https://www.citizensadvice.org.uk' class='govuk-link'>Citizens Advice</a> — free advice on benefits and work</li><li><a href='https://www.turn2us.org.uk' class='govuk-link'>Turn2us</a> — benefits calculator and support</li><li><a href='https://www.gov.uk/universal-credit' class='govuk-link'>GOV.UK Universal Credit guidance</a></li></ul>"
-          }
-        }
-      ]
+    <h2 class="govuk-heading-m">1. Tell your work coach</h2>
+    <p class="govuk-body">Always tell your work coach before starting work or making changes to your hours or earnings. Changes you do not report can affect your payments or create an overpayment you will need to repay.</p>
+
+    <h2 class="govuk-heading-m">2. Report your earnings every month</h2>
+    <p class="govuk-body">You must report your earnings each month through your UC online account. If you are employed, HMRC usually reports this automatically through Real Time Information (RTI), but you should still check.</p>
+    <p class="govuk-body">If you are self-employed, you must report your earnings and expenses manually each month.</p>
+
+    <h2 class="govuk-heading-m">3. Keep records</h2>
+    <p class="govuk-body">Keep records of all income and expenses, especially if self-employed. DWP can ask for evidence of your earnings at any time.</p>
+
+    {{ govukInsetText({
+      html: "If you are self-employed and new to UC, ask your work coach about the <strong>12-month start-up period</strong>. During this time the Minimum Income Floor may not apply to you."
     }) }}
 
-    {{ govukButton({
-      text: "Start again",
-      href: "/start",
-      classes: "govuk-button--secondary"
-    }) }}
+    <h2 class="govuk-heading-m">Useful links</h2>
+    <ul class="govuk-list govuk-list--spaced">
+      <li><a href="https://www.gov.uk/universal-credit/how-and-when-youre-paid" class="govuk-link">How and when Universal Credit is paid</a></li>
+      <li><a href="https://www.gov.uk/universal-credit/what-youll-get" class="govuk-link">What you'll get from Universal Credit</a></li>
+      <li><a href="https://www.gov.uk/self-employed-national-insurance-rates" class="govuk-link">Self-employed National Insurance rates</a></li>
+      <li><a href="https://www.gov.uk/contact-jobcentre-plus" class="govuk-link">Contact your Jobcentre Plus</a></li>
+    </ul>
+
+    <p class="govuk-body"><a href="/start" class="govuk-link">Check again with different answers</a></p>
 
   </div>
 </div>

@@ -1,34 +1,39 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}How much do you expect to earn each month?{% endblock %}
+
+{% block pageTitle %}{% if data['errors']['earnings'] %}Error: {% endif %}Expected monthly earnings - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/hours" }) }}
 
-    <form action="/check-answers" method="post">
+    {% if data['errors']['earnings'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: data['errors']['earnings'], href: "#earnings" }]
+      }) }}
+    {% endif %}
 
+    <form action="/earnings-answer" method="post">
       {{ govukInput({
         label: {
           text: "How much do you expect to earn each month?",
           classes: "govuk-label--l",
           isPageHeading: true
         },
-        hint: {
-          text: "If employed, enter your expected take-home pay after tax. If self-employed, enter your expected monthly profit after expenses."
-        },
+        hint: { text: "If employed, enter your expected take-home pay after tax. If self-employed, enter your expected monthly profit after expenses. Enter a whole number with no commas." },
         id: "earnings",
         name: "earnings",
-        prefix: { text: "£" },
         classes: "govuk-input--width-10",
         inputmode: "numeric",
-        value: data['earnings']
+        prefix: { text: "£" },
+        value: data['earnings'],
+        errorMessage: data['errors']['earnings'] and { text: data['errors']['earnings'] }
       }) }}
-
       {{ govukButton({ text: "Continue" }) }}
-
     </form>
+
   </div>
 </div>
 {% endblock %}

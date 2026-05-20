@@ -1,34 +1,47 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}Do you have caring responsibilities?{% endblock %}
+
+{% block pageTitle %}{% if data['errors']['caring'] %}Error: {% endif %}Caring responsibilities - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/work-type" }) }}
+
+    {% if data['errors']['caring'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: data['errors']['caring'], href: "#caring" }]
+      }) }}
+    {% endif %}
+
+    {{ govukDetails({
+      summaryText: "Why we ask this",
+      text: "Caring responsibilities affect whether the Minimum Income Floor applies to you. If you care for a child under 3 or are a carer for 35 or more hours a week, you are exempt from the Minimum Income Floor, which means your UC is calculated on your actual earnings."
+    }) }}
 
     <form action="/caring-answer" method="post">
-
       {{ govukRadios({
         name: "caring",
+        idPrefix: "caring",
         fieldset: {
           legend: {
             text: "Do you have caring responsibilities?",
-            classes: "govuk-fieldset__legend--l",
-            isPageHeading: true
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
           }
         },
-        hint: {
-          text: "This affects whether the Minimum Income Floor applies to you."
-        },
+        errorMessage: data['errors']['caring'] and { text: data['errors']['caring'] },
         items: [
           {
             value: "child-under-3",
-            text: "Yes — I care for a child under 3"
+            text: "Yes - I care for a child under 3",
+            hint: { text: "You are exempt from the Minimum Income Floor" }
           },
           {
             value: "carer-35-hours",
-            text: "Yes — I care for someone with a disability for 35 or more hours a week"
+            text: "Yes - I am a carer for 35 or more hours a week",
+            hint: { text: "For example, caring for a disabled family member" }
           },
           {
             value: "no",
@@ -36,15 +49,9 @@
           }
         ]
       }) }}
-
-      {{ govukDetails({
-        summaryText: "Why are we asking this?",
-        text: "Some carers are exempt from the Minimum Income Floor — a rule that can reduce your UC if your earnings are below a certain level. If you have caring responsibilities, different rules may apply to you."
-      }) }}
-
       {{ govukButton({ text: "Continue" }) }}
-
     </form>
+
   </div>
 </div>
 {% endblock %}

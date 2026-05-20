@@ -1,4 +1,5 @@
 {% extends "layouts/main.html" %}
+
 {% block pageTitle %}Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
@@ -7,30 +8,30 @@
 
     <h1 class="govuk-heading-xl">Will working affect my Universal Credit?</h1>
 
-    <p class="govuk-body-l">Use this tool to find out how starting work or self-employment could affect your Universal Credit (UC) payments.</p>
+    <p class="govuk-body-l">Use this tool to understand how starting or increasing work could affect the amount of Universal Credit you receive.</p>
 
-    <p class="govuk-body">This tool will help you understand:</p>
+    <p class="govuk-body">This tool covers:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>how much UC you could receive if you start work</li>
-      <li>what the Minimum Income Floor means for self-employed people</li>
-      <li>whether any exemptions apply to you</li>
-      <li>what to do next</li>
+      <li>part-time employed work</li>
+      <li>self-employment</li>
+      <li>a mix of both</li>
     </ul>
 
     {{ govukInsetText({
-      text: "This tool gives you an estimate only. For exact figures contact your work coach or Citizens Advice."
+      text: "This tool gives general guidance only. Your actual UC amount depends on your individual circumstances. Always check with your work coach before making changes."
     }) }}
 
-    <p class="govuk-body">Answering the questions takes about 3 minutes.</p>
+    <p class="govuk-body">It takes about 2 minutes to complete.</p>
 
     {{ govukButton({
       text: "Start now",
       href: "/claiming-uc",
-      isStartButton: true
+      isStartButton: true,
+      classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-8"
     }) }}
 
     <h2 class="govuk-heading-m">Before you start</h2>
-    <p class="govuk-body">You'll need to know roughly how many hours you plan to work and how much you expect to earn each month.</p>
+    <p class="govuk-body">You'll need to know approximately how many hours you plan to work each week and how much you expect to earn each month.</p>
 
   </div>
 </div>

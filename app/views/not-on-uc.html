@@ -1,32 +1,25 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}You need to claim Universal Credit first{% endblock %}
+
+{% block pageTitle %}This tool is for people claiming Universal Credit - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/claiming-uc" }) }}
 
     <h1 class="govuk-heading-l">This tool is for people already claiming Universal Credit</h1>
 
-    <p class="govuk-body">You told us you are not currently claiming Universal Credit.</p>
+    <p class="govuk-body">You need to be receiving Universal Credit to use this checker. The rules about how work affects UC only apply to active claimants.</p>
 
     {{ govukInsetText({
-      text: "This tool calculates how work affects an existing UC claim. If you are not claiming UC yet, you may still be eligible."
+      html: "If you want to check whether you are eligible for Universal Credit, visit <a href='https://www.gov.uk/universal-credit/eligibility' class='govuk-link'>GOV.UK — Universal Credit eligibility</a>."
     }) }}
 
-    <p class="govuk-body">You can:</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li><a href="https://www.gov.uk/universal-credit/eligibility" class="govuk-link">check if you are eligible for Universal Credit</a></li>
-      <li><a href="https://www.gov.uk/universal-credit/how-to-claim" class="govuk-link">find out how to claim Universal Credit</a></li>
-      <li><a href="https://www.citizensadvice.org.uk" class="govuk-link">get free advice from Citizens Advice</a></li>
-    </ul>
+    <h2 class="govuk-heading-m">If you are about to start claiming</h2>
+    <p class="govuk-body">If you are in the process of making a UC claim, you can still use this tool to understand how work would affect your payments once your claim is active.</p>
 
-    {{ govukButton({
-      text: "Start again",
-      href: "/start",
-      classes: "govuk-button--secondary"
-    }) }}
+    <p class="govuk-body"><a href="/claiming-uc" class="govuk-link">Change your answer</a></p>
 
   </div>
 </div>

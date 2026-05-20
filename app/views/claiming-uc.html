@@ -1,32 +1,40 @@
 {% extends "layouts/main.html" %}
-{% block pageTitle %}Are you currently claiming Universal Credit?{% endblock %}
+
+{% block pageTitle %}{% if data['errors']['claiming-uc'] %}Error: {% endif %}Are you claiming Universal Credit? - Will working affect my Universal Credit?{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukBackLink({ text: "Back", href: "javascript:window.history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: "/start" }) }}
+
+    {% if data['errors']['claiming-uc'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: data['errors']['claiming-uc'], href: "#claiming-uc" }]
+      }) }}
+    {% endif %}
 
     <form action="/claiming-uc-answer" method="post">
-
       {{ govukRadios({
         name: "claiming-uc",
+        idPrefix: "claiming-uc",
         fieldset: {
           legend: {
             text: "Are you currently claiming Universal Credit?",
-            classes: "govuk-fieldset__legend--l",
-            isPageHeading: true
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
           }
         },
+        errorMessage: data['errors']['claiming-uc'] and { text: data['errors']['claiming-uc'] },
         items: [
           { value: "yes", text: "Yes" },
           { value: "no", text: "No" }
         ]
       }) }}
-
       {{ govukButton({ text: "Continue" }) }}
-
     </form>
+
   </div>
 </div>
 {% endblock %}
